@@ -16,9 +16,11 @@
 
 ## Demo
 
-![TopMovies demo: poster wall, search, movie page, favorites, watchlist and community feed](docs/demo/demo.gif)
+<p align="center">
+  <img src="docs/demo/demo.gif" width="720" alt="TopMovies demo: poster wall, search, movie page, favorites, watchlist and community feed">
+</p>
 
-The full-quality video is in [`docs/demo/demo.mp4`](docs/demo/demo.mp4) (1:33). It shows the self-scrolling trending rail, sign-up, search, a movie page, favorites and watchlist, posting and editing a recommendation, top rated, genres, your lists, the account page and the mobile layout.
+The GIF plays at double speed. The full-quality video, in real time, is in [`docs/demo/demo.mp4`](docs/demo/demo.mp4) (1:33). It shows the self-scrolling trending rail, sign-up, search, a movie page, favorites and watchlist, posting and editing a recommendation, top rated, genres, your lists, the account page and the mobile layout.
 
 ## Features
 
