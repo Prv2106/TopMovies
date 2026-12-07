@@ -50,6 +50,7 @@ Environment variables in the Vercel project:
 | Name | Value |
 | --- | --- |
 | `TMDB_API_KEY` | your TMDB key |
+| `WATCH_REGION` | optional, two-letter country for "Where to watch" (default `IT`) |
 | `DATABASE_URL` | the Supabase pooler URL |
 
 Static files on Vercel don't pass through the API, so copy the security headers from `secureHeaders(...)` in `api/src/app.ts` into a `headers` block of `vercel.json`.

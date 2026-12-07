@@ -28,7 +28,7 @@ The GIF runs at double speed. The real-time video is [`docs/demo/demo.mp4`](docs
 
 The home page has a slowly moving wall of posters, a "Trending this week" row that scrolls by itself and a long grid of popular movies. The row stops while you hover or touch it, and there's a button to pause it for good. You can also browse the all-time top rated list, pick one of 19 genres or search by title.
 
-Each movie has its own page with the backdrop, plot, runtime, genres, rating and the official trailer. Trailers play from YouTube in privacy-enhanced mode.
+Each movie has its own page with the backdrop, plot, runtime, genres, rating and the official trailer. Trailers play from YouTube in privacy-enhanced mode. Below the buttons you can see where to stream, rent or buy the movie in your country (Italy by default, set `WATCH_REGION` to change it). That list comes from JustWatch through TMDB.
 
 With an account you can save movies to favorites or a watchlist from any poster, and recommend a movie to other users with a short message, which you can edit or delete later. Accounts only need a name, a username and a password. There's no email field, so the app never stores one. You can delete your account at any time, and everything in it goes too.
 
@@ -98,6 +98,6 @@ If you find a problem, please follow [SECURITY.md](SECURITY.md).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB. Movie data and images come from [The Movie Database (TMDB)](https://www.themoviedb.org) and belong to their owners. TMDB's free API is for non-commercial use only; using TopMovies commercially needs a separate agreement with TMDB.
 
-Trailers are YouTube embeds and fall under [YouTube's Terms of Service](https://www.youtube.com/t/terms). The Bebas Neue and Inter typefaces are licensed under the SIL Open Font License. The logo and icons are my own.
+Streaming availability is provided by JustWatch through TMDB. Trailers are YouTube embeds and fall under [YouTube's Terms of Service](https://www.youtube.com/t/terms). The Bebas Neue and Inter typefaces are licensed under the SIL Open Font License. The logo and icons are my own.
 
 The code is released under the [MIT License](LICENSE).

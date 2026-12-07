@@ -15,6 +15,22 @@ export interface MovieDetails extends Movie {
   runtime: number | null;
   genres: string[];
   trailerKey: string | null;
+  /** Where to stream, rent or buy it in the configured region (data from JustWatch); null if nowhere. */
+  watch: WatchProviders | null;
+}
+
+export interface Provider {
+  id: number;
+  name: string;
+  logoPath: string;
+}
+
+export interface WatchProviders {
+  region: string;
+  link: string;
+  stream: Provider[];
+  rent: Provider[];
+  buy: Provider[];
 }
 
 export interface MoviePage {
@@ -54,11 +70,24 @@ function pickTrailer(videos: Raw[] = []): string | null {
   return best?.key ?? null;
 }
 
+function pickProviders(all: Raw | undefined, region: string): WatchProviders | null {
+  const r = all?.results?.[region];
+  if (!r) return null;
+  const map = (list: Raw[] = []): Provider[] =>
+    list.filter((p) => p.logo_path).map((p) => ({ id: p.provider_id, name: p.provider_name, logoPath: p.logo_path }));
+  const stream = map([...(r.flatrate ?? []), ...(r.free ?? []), ...(r.ads ?? [])]).filter((p, i, a) => a.findIndex((q) => q.id === p.id) === i);
+  const out = { region, stream, rent: map(r.rent), buy: map(r.buy) };
+  if (!stream.length && !out.rent.length && !out.buy.length) return null;
+  // only ever link to TMDB's own watch page
+  const link = typeof r.link === 'string' && r.link.startsWith('https://www.themoviedb.org/') ? r.link : `https://www.themoviedb.org/movie/${all!.id}/watch?locale=${region}`;
+  return { ...out, link };
+}
+
 /**
  * Server-side TMDB client: the key never reaches the browser.
  * Accepts either a v3 API key or a v4 "API Read Access Token" (a JWT, sent as a Bearer header).
  */
-export function createTmdb(apiKey: string, fetchImpl: typeof fetch = fetch) {
+export function createTmdb(apiKey: string, fetchImpl: typeof fetch = fetch, watchRegion = 'IT') {
   const isBearer = apiKey.startsWith('eyJ');
   const cache = new Map<string, { expires: number; data: unknown }>();
 
@@ -94,13 +123,14 @@ export function createTmdb(apiKey: string, fetchImpl: typeof fetch = fetch) {
   }
 
   async function details(id: number): Promise<MovieDetails> {
-    const m = await get<Raw>(`/movie/${id}`, { append_to_response: 'videos' }, DETAIL_TTL);
+    const m = await get<Raw>(`/movie/${id}`, { append_to_response: 'videos,watch/providers' }, DETAIL_TTL);
     return {
       ...toMovie(m),
       tagline: m.tagline || null,
       runtime: m.runtime || null,
       genres: (m.genres ?? []).map((g: Raw) => g.name),
       trailerKey: pickTrailer(m.videos?.results),
+      watch: pickProviders({ id: m.id, ...m['watch/providers'] }, watchRegion),
     };
   }
 

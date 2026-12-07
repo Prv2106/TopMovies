@@ -39,6 +39,26 @@ import { Icon } from '../ui/icon';
               </button>
               <button class="btn ghost" type="button" (click)="openShare()" [attr.aria-expanded]="sharing()"><tm-icon name="share" /> Share</button>
             </div>
+            @if (m.watch; as w) {
+              <section class="watch" aria-labelledby="watch-h">
+                <h2 id="watch-h">Where to watch</h2>
+                @for (g of [{ label: 'Stream', list: w.stream }, { label: 'Rent', list: w.rent }, { label: 'Buy', list: w.buy }]; track g.label) {
+                  @if (g.list.length) {
+                    <div class="group">
+                      <span class="kind">{{ g.label }}</span>
+                      <ul>
+                        @for (p of g.list; track p.id) {
+                          <li><a [href]="w.link" target="_blank" rel="noopener noreferrer" [title]="p.name">
+                            <img [src]="'https://image.tmdb.org/t/p/w92' + p.logoPath" [alt]="p.name" width="40" height="40" loading="lazy" />
+                          </a></li>
+                        }
+                      </ul>
+                    </div>
+                  }
+                }
+                <p class="source">Availability in {{ w.region }} from JustWatch</p>
+              </section>
+            }
             @if (actionError()) { <p class="form-error" role="alert">{{ actionError() }}</p> }
           </div>
         </div>
@@ -93,6 +113,15 @@ import { Icon } from '../ui/icon';
     .overview { margin: 0; max-width: 62ch; font-size: 1.08rem; color: #e4e4e7; }
     .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
     .actions .on { border-color: var(--red); color: var(--red-text); }
+    .watch { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+    .watch h2 { flex-basis: 100%; margin: 0; font-family: var(--font-body); font-size: .95rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    .watch .group { display: flex; align-items: center; gap: .6rem; }
+    .watch .kind { font-size: .85rem; color: var(--muted); }
+    .watch ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .4rem; }
+    .watch a { display: block; border-radius: 10px; transition: transform .2s var(--ease-out); }
+    .watch a:hover { transform: translateY(-2px); }
+    .watch img { display: block; width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 1px rgb(255 255 255 / .08); }
+    .watch .source { flex-basis: 100%; margin: 0; font-size: .8rem; color: var(--muted); }
     .trailer { display: grid; gap: 1rem; justify-items: start; padding-top: 0; }
     .frame { width: 100%; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 30px 70px -30px #000, 0 0 0 1px rgb(255 255 255 / .06); }
     iframe { width: 100%; height: 100%; border: 0; }

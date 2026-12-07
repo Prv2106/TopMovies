@@ -16,6 +16,19 @@ export interface MovieDetails extends Movie {
   runtime: number | null;
   genres: string[];
   trailerKey: string | null;
+  watch: WatchProviders | null;
+}
+export interface Provider {
+  id: number;
+  name: string;
+  logoPath: string;
+}
+export interface WatchProviders {
+  region: string;
+  link: string;
+  stream: Provider[];
+  rent: Provider[];
+  buy: Provider[];
 }
 export interface MoviePage {
   page: number;

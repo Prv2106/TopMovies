@@ -18,7 +18,8 @@ const fakeFetch = (async (input: URL | string) => {
   if (m) {
     const id = Number(m[1]);
     if (id > 99) return new Response('{}', { status: 404 });
-    return Response.json({ ...movie(id), genres: [{ id: 1, name: 'Drama' }], videos: { results: [{ site: 'YouTube', type: 'Trailer', official: true, key: 'dQw4w9WgXcQ' }] } });
+    return Response.json({ ...movie(id), genres: [{ id: 1, name: 'Drama' }], videos: { results: [{ site: 'YouTube', type: 'Trailer', official: true, key: 'dQw4w9WgXcQ' }] },
+      'watch/providers': { results: { IT: { link: 'https://evil.example/x', flatrate: [{ provider_id: 8, provider_name: 'Netflix', logo_path: '/n.jpg' }], rent: [{ provider_id: 2, provider_name: 'Apple TV', logo_path: null }] } } } });
   }
   return Response.json({ page: 1, total_pages: 900, results: [movie(1), movie(2), { ...movie(3), poster_path: null }] });
 }) as typeof fetch;
@@ -69,6 +70,9 @@ test('movie details expose the trailer key', async () => {
   const { body } = await client()('GET', '/api/movies/5');
   assert.equal(body.trailerKey, 'dQw4w9WgXcQ');
   assert.deepEqual(body.genres, ['Drama']);
+  assert.deepEqual(body.watch.stream, [{ id: 8, name: 'Netflix', logoPath: '/n.jpg' }]);
+  assert.deepEqual(body.watch.rent, [], 'providers without a logo are dropped');
+  assert.equal(body.watch.link, 'https://www.themoviedb.org/movie/5/watch?locale=IT', 'never links off TMDB');
 });
 
 test('input validation rejects bad ids and pages', async () => {

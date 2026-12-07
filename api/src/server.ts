@@ -21,7 +21,7 @@ if (applied.length) console.log(`Applied migrations: ${applied.join(', ')}`);
 
 const app = createApp({
   db,
-  tmdb: createTmdb(env.TMDB_API_KEY),
+  tmdb: createTmdb(env.TMDB_API_KEY, fetch, /^[A-Z]{2}$/.test(env.WATCH_REGION ?? '') ? env.WATCH_REGION : 'IT'),
   allowedOrigins: (env.ALLOWED_ORIGINS ?? 'http://localhost:4200').split(',').map((s) => s.trim()).filter(Boolean),
   // last X-Forwarded-For entry: the one our proxy added; earlier entries are whatever the client sent
   clientIp: (c) =>
