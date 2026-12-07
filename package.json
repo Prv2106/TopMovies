@@ -23,7 +23,8 @@
     "test": "npm test -w api && npm test -w web -- --watch=false",
     "typecheck": "npm run typecheck -w api",
     "db:migrate": "npm run db:migrate -w api",
-    "demo": "node --env-file-if-exists=.env scripts/record-demo.mjs"
+    "demo": "node --env-file-if-exists=.env scripts/record-demo.mjs",
+    "dmg": "sh scripts/make-dmg.sh"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
