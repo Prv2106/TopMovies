@@ -5,7 +5,7 @@
 <h1 align="center">TopMovies</h1>
 
 <p align="center">
-  Discover movies, keep a watchlist, and recommend what your friends should see next.<br>
+  Find movies, keep a watchlist, and tell your friends what to watch next.<br>
   Angular 22 · TypeScript API (Hono) · Postgres · TMDB data
 </p>
 
@@ -14,28 +14,29 @@
   <img alt="Node 22.18+" src="https://img.shields.io/badge/node-%E2%89%A522.18-333">
 </p>
 
+TopMovies started as a university project in 2023. This is a rewrite of it with a newer stack and a real backend.
+
 ## Demo
 
 <p align="center">
   <img src="docs/demo/demo.gif" width="720" alt="TopMovies demo: poster wall, search, movie page, favorites, watchlist and community feed">
 </p>
 
-The GIF plays at double speed. The full-quality video, in real time, is in [`docs/demo/demo.mp4`](docs/demo/demo.mp4) (1:33). It shows the self-scrolling trending rail, sign-up, search, a movie page, favorites and watchlist, posting and editing a recommendation, top rated, genres, your lists, the account page and the mobile layout.
+The GIF runs at double speed. The real-time video is [`docs/demo/demo.mp4`](docs/demo/demo.mp4) (1:33) and goes through most of the app: the trending rail, sign-up, search, a movie page, adding to favorites and the watchlist, writing and editing a recommendation, top rated, genres, the account page and the phone layout.
 
-## Features
+## What it does
 
-- **Discover:** a drifting wall of posters, a "trending this week" rail that glides on its own (hover, focus or touch pauses it, and a Pause button stops it) and an endless popular grid.
-- **Browse:** top rated of all time, 19 genres, title search.
-- **Movie pages:** backdrop, synopsis, runtime, genres, rating, and the official trailer (YouTube, privacy-enhanced mode).
-- **Your library:** favorites and a watchlist, one tap from any poster.
-- **Community picks:** recommend a movie in your own words; edit or delete your posts.
-- **Accounts:** sign up, sign in with your username (no email collected), sign out, delete your account and everything in it. The form checks each field as you leave it and puts server errors, like a taken username, under the field they belong to.
-- Frosted "liquid glass" on the header, search bars, mobile menu and sign-in panel; solid surfaces when the system asks for reduced transparency.
-- Keyboard-friendly, screen-reader labels, honors "reduce motion", works from 360 px phones up.
+The home page has a slowly moving wall of posters, a "Trending this week" row that scrolls by itself and a long grid of popular movies. The row stops while you hover or touch it, and there's a button to pause it for good. You can also browse the all-time top rated list, pick one of 19 genres or search by title.
+
+Each movie has its own page with the backdrop, plot, runtime, genres, rating and the official trailer. Trailers play from YouTube in privacy-enhanced mode.
+
+With an account you can save movies to favorites or a watchlist from any poster, and recommend a movie to other users with a short message, which you can edit or delete later. Accounts only need a name, a username and a password. There's no email field, so the app never stores one. You can delete your account at any time, and everything in it goes too.
+
+The header, search bars, mobile menu and sign-in panel use a frosted glass look. If your system is set to reduce transparency, they turn solid. The app works with a keyboard and a screen reader, respects "reduce motion" and fits phones down to 360 px.
 
 ## Quick start
 
-You need **Node.js 22.18 or newer** and a free **TMDB API key** ([get one here](https://www.themoviedb.org/settings/api)). Nothing else: the database is an embedded Postgres ([PGlite](https://pglite.dev)) stored in `./data`.
+You need Node.js 22.18 or newer and a free TMDB API key ([get one here](https://www.themoviedb.org/settings/api)). You don't need to install a database: the app uses an embedded Postgres ([PGlite](https://pglite.dev)) saved in `./data`.
 
 ```bash
 git clone https://github.com/Prv2106/TopMovies.git
@@ -71,33 +72,32 @@ api/   Hono on Node: auth, library, community feed, TMDB proxy
 data/  local database (git-ignored)
 ```
 
-The browser only ever talks to `/api`. The API calls TMDB with the key kept server-side, caches responses (1 h for lists, 24 h for details), and stores **only movie IDs** in the database. Titles and posters are fetched fresh, as TMDB's terms forbid keeping their data for more than six months.
+The browser only talks to `/api`. The API calls TMDB with a key that never leaves the server and caches the answers for an hour (lists) or a day (movie details). The database stores movie IDs and nothing else from TMDB, because TMDB's terms don't allow keeping their data for more than six months. Titles and posters are fetched again when needed.
 
-`api/src/db.ts` is the whole database layer: if `DATABASE_URL` starts with `postgres://` it uses the [`postgres`](https://github.com/porsager/postgres) driver, otherwise it opens PGlite in that folder. The SQL is the same either way.
+The whole database layer is `api/src/db.ts`. If `DATABASE_URL` starts with `postgres://`, it connects with the [`postgres`](https://github.com/porsager/postgres) driver; otherwise it opens PGlite in that folder. The SQL is the same in both cases.
 
-## Moving to Vercel + Supabase
+## Running it on Vercel and Supabase
 
-Nothing in the code is tied to running locally. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): create a Supabase project, run `npm run db:migrate` against it, add a 3-line Vercel entry, set three environment variables.
+The app runs locally by default, but the code doesn't depend on that. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) has the steps: create a Supabase project, run `npm run db:migrate` against it, add a three-line Vercel entry file and set three environment variables.
 
 ## Security
 
-- Passwords hashed with scrypt (OWASP parameters); login takes the same time whether or not the user exists.
-- Sessions are random 256-bit tokens in `HttpOnly`, `SameSite=Lax` cookies (`Secure` + `__Host-` prefix over HTTPS); only their SHA-256 is stored.
-- Every write must come from the app's own origin (CSRF); JSON bodies capped at 16 KB.
-- Every query is parameterized; every input validated on the server.
-- Rate limits on sign-in (per IP and per account), sign-up, writes and the whole API.
-- Strict Content-Security-Policy, `frame-ancestors 'none'`, no third-party scripts, fonts self-hosted.
-- Row Level Security enabled on every table, so a Supabase anon key can't read them through the REST API.
-- The server listens on `127.0.0.1` only unless you change `HOST`.
+Passwords are hashed with scrypt using OWASP's recommended settings. A failed login takes the same time whether or not the username exists, so it can't be used to find accounts.
 
-Found a problem? See [SECURITY.md](SECURITY.md).
+A session is a random 256-bit token in an `HttpOnly`, `SameSite=Lax` cookie, which also gets `Secure` and the `__Host-` prefix over HTTPS. The database keeps only the token's SHA-256 hash.
+
+The API refuses any write that doesn't come from the app's own origin, which blocks cross-site request forgery, and it rejects JSON bodies over 16 KB. Queries are parameterized and the server validates every input. Sign-in is rate limited per IP and per account, and sign-up and writes have their own limits. These counters live in the database, so they still work with several server instances. The whole API also has a per-IP limit.
+
+The Content Security Policy is strict: no third-party scripts, fonts served from the app itself, and the page can't be framed by other sites. Every table has Row Level Security on, so a Supabase anon key can't read them through Supabase's REST API. The server only listens on `127.0.0.1` unless you change `HOST`.
+
+If you find a problem, please follow [SECURITY.md](SECURITY.md).
 
 ## Credits and legal
 
 <img src="web/public/tmdb-logo.svg" alt="TMDB" height="12">
 
-This product uses the TMDB API but is not endorsed or certified by TMDB. Movie data and images are provided by [The Movie Database (TMDB)](https://www.themoviedb.org) and belong to their respective owners. TMDB's free API is for **non-commercial use**; a commercial version needs a separate agreement with TMDB.
+This product uses the TMDB API but is not endorsed or certified by TMDB. Movie data and images come from [The Movie Database (TMDB)](https://www.themoviedb.org) and belong to their owners. TMDB's free API is for non-commercial use only; using TopMovies commercially needs a separate agreement with TMDB.
 
-Trailers are embedded from YouTube and subject to [YouTube's Terms of Service](https://www.youtube.com/t/terms). The Bebas Neue and Inter typefaces are under the SIL Open Font License. Logo and icons are original artwork.
+Trailers are YouTube embeds and fall under [YouTube's Terms of Service](https://www.youtube.com/t/terms). The Bebas Neue and Inter typefaces are licensed under the SIL Open Font License. The logo and icons are my own.
 
 The code is released under the [MIT License](LICENSE).
