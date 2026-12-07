@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2023-2026 Alberto Provenzano
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+This license covers the TopMovies source code and its original artwork (logo
+and icons). It does not cover third-party content shown by the app:
+
+- Movie data and images come from TMDB (https://www.themoviedb.org) under the
+  TMDB API Terms of Use. Posters and backdrops belong to their respective
+  owners. The TMDB logo in web/public/tmdb-logo.svg is a TMDB trademark, used
+  for attribution as TMDB requires.
+- Trailers are YouTube embeds, subject to YouTube's Terms of Service.
+- The Bebas Neue and Inter typefaces are licensed under the SIL Open Font
+  License 1.1.

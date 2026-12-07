@@ -1,0 +1,56 @@
+<a class="skip" href="#main">Skip to content</a>
+
+
+<header class="bar" [class.glass]="scrolled() || menuOpen()">
+  <a routerLink="/" class="brand" aria-label="TopMovies home"><tm-logo [size]="30" /><span class="wordmark">TopMovies</span></a>
+
+  <nav id="nav" class="nav glass" [class.open]="menuOpen()" aria-label="Main">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Discover</a>
+    <a routerLink="/top-rated" routerLinkActive="active">Top rated</a>
+    <a routerLink="/genres" routerLinkActive="active">Genres</a>
+    <a routerLink="/feed" routerLinkActive="active">Community</a>
+    @if (session.signedIn()) {
+      <a routerLink="/favorites" routerLinkActive="active">Favorites</a>
+      <a routerLink="/watchlist" routerLinkActive="active">Watchlist</a>
+    }
+  </nav>
+
+  <div class="tools">
+    <form class="search glass" role="search" (ngSubmit)="search()">
+      <label for="q" class="sr-only">Search movies</label>
+      <tm-icon name="search" [size]="18" />
+      <input id="q" name="q" type="search" placeholder="Search movies" autocomplete="off" maxlength="100" [(ngModel)]="query" />
+    </form>
+    @if (session.ready()) {
+      @if (session.user(); as u) {
+        <a routerLink="/account" class="avatar" [attr.aria-label]="'Account: ' + u.displayName">{{ u.displayName[0] }}</a>
+      } @else {
+        <a routerLink="/login" class="btn signin">Sign in</a>
+      }
+    }
+    <button type="button" class="icon-btn burger" aria-controls="nav" [attr.aria-expanded]="menuOpen()"
+      aria-label="Menu" (click)="menuOpen.set(!menuOpen())">
+      <tm-icon [name]="menuOpen() ? 'close' : 'menu'" />
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <tm-logo [size]="26" />
+    <div>
+      <strong>TopMovies</strong>
+      <p>Discover, save and share movies. Built by Alberto Provenzano, released under the MIT license.</p>
+    </div>
+  </div>
+  <div class="tmdb">
+    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">
+      <img src="tmdb-logo.svg" alt="" width="108" height="14" />
+    </a>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Movie data and images © their respective owners, provided by TMDB. Trailers play from YouTube.</p>
+  </div>
+</footer>

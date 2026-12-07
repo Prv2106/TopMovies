@@ -1,0 +1,33 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # later steps never need the git token
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # Ready-to-run bundle: unzip, `npm ci --omit=dev`, add .env, `npm start`.
+      - name: Package
+        run: |
+          NAME=topmovies-${GITHUB_REF_NAME}
+          mkdir -p "$NAME/web/dist"
+          cp -r package.json package-lock.json .env.example LICENSE README.md api "$NAME/"
+          mkdir -p "$NAME/web" && cp web/package.json "$NAME/web/" && cp -r web/dist/web "$NAME/web/dist/"
+          rm -rf "$NAME/api/test"
+          zip -qr "$NAME.zip" "$NAME"
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          files: topmovies-${{ github.ref_name }}.zip
+          body_path: CHANGELOG.md

@@ -1,0 +1,32 @@
+{
+  "name": "topmovies",
+  "version": "1.0.0",
+  "description": "Discover, save and share movies. Angular + TypeScript API, data from TMDB.",
+  "private": true,
+  "license": "MIT",
+  "author": "Alberto Provenzano",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Prv2106/TopMovies.git"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev -w api\" \"npm run start -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w api",
+    "test": "npm test -w api && npm test -w web -- --watch=false",
+    "typecheck": "npm run typecheck -w api",
+    "db:migrate": "npm run db:migrate -w api",
+    "demo": "node --env-file-if-exists=.env scripts/record-demo.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright": "^1.65.2"
+  }
+}
